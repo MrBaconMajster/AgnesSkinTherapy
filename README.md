@@ -15,7 +15,21 @@ Create a production build with `npm run build`.
 
 The Treatments menu links to PRP, Dermapen microneedling, Needle Mesotherapy, Profhilo, Dermal Fillers, and Lip Fillers. Their content is summarized in `src/data/treatments.js`.
 
-The site uses Vue Router history URLs. Configure the production host to serve `index.html` for unknown paths so direct links and page refreshes work.
+The site uses Vue Router history URLs. Production hosts should serve `index.html` for unknown paths so direct links and page refreshes work.
+
+## Deploy to GitHub Pages
+
+The workflow in `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages whenever changes are pushed to `main`. It uses `/AgnesSkinTherapy/` as the base path for the repository's default Pages URL and publishes an `404.html` fallback for Vue Router routes.
+
+1. Push the project to the `main` branch on GitHub.
+2. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
+3. Check the **Actions** tab for the deployment. The site will be available at `https://mrbaconmajster.github.io/AgnesSkinTherapy/`.
+
+The Pages `404.html` fallback allows direct treatment links and browser refreshes to render the Vue app, but those requests still receive an HTTP 404 status. For a production site where search indexing of individual treatment pages is important, use a host with SPA rewrite rules, such as Cloudflare Pages or Netlify, and rewrite unknown paths to `/index.html`.
+
+### Using the custom domain
+
+To serve the site at `www.agnesskintherapy.com`, configure the domain in **Settings → Pages** and update the domain's DNS records as instructed by GitHub. In `.github/workflows/deploy.yml`, change `VITE_BASE_PATH` from `/AgnesSkinTherapy/` to `/` so built asset and router paths use the domain root. Keep the existing canonical URLs and sitemap on the custom domain. Do not change DNS until the Pages deployment is ready.
 
 ## Search engine setup
 
