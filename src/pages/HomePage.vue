@@ -1,5 +1,8 @@
 <script setup>
 import antiAgingImage from '../../anti aging.jpg'
+import needleImage from '../../needle.jpg'
+import hyaluronicImage from '../../hyaluronic.jpg'
+import microneedlingImage from '../../pexels-anva-marketing-366538229-14438367.jpg'
 import ContactSection from '../components/ContactSection.vue'
 
 const services = [
@@ -8,8 +11,7 @@ const services = [
     name: 'PRP therapy',
     detail: 'Platelet-rich plasma treatment options for face, neck, hands, hair loss, and more.',
     to: '/treatments/prp',
-    image:
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85',
+    image: needleImage,
     alt: 'A skin treatment being performed in a softly lit studio',
   },
   {
@@ -17,8 +19,7 @@ const services = [
     name: 'I-PRF',
     detail: 'Platelet-rich fibrin treatments for skin, lip hydration, and hair loss.',
     to: '/#prices',
-    image:
-      'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1100&q=85',
+    image: hyaluronicImage,
     alt: 'Skincare products arranged on a warm neutral surface',
   },
   {
@@ -26,8 +27,7 @@ const services = [
     name: 'Medical microneedling',
     detail: 'Treatment options for fine lines, pigmentation, age spots, pores, and scars.',
     to: '/treatments/dermapen-microneedling',
-    image:
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85',
+    image: microneedlingImage,
     alt: 'A peaceful treatment room prepared for a skin treatment',
   },
 ]
@@ -239,7 +239,6 @@ const priceSections = [
           <article v-for="service in services" :key="service.number" class="service-card">
             <div class="service-image-wrap">
               <img :src="service.image" :alt="service.alt" loading="lazy" />
-              <span class="service-number">{{ service.number }}</span>
             </div>
             <div class="service-info">
               <div>

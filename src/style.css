@@ -521,21 +521,12 @@ h2 {
   transition: transform 500ms ease;
 }
 
-.service-card:hover .service-image-wrap img {
-  transform: scale(1.035);
+.service-card:first-child .service-image-wrap img {
+  object-position: left center;
 }
 
-.service-number {
-  position: absolute;
-  top: 13px;
-  left: 13px;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--paper);
-  font-size: 10px;
+.service-card:hover .service-image-wrap img {
+  transform: scale(1.035);
 }
 
 .service-info {
@@ -1376,7 +1367,7 @@ h2 {
     gap: 12px 15px;
     margin-top: 52px;
     padding: 17px 0;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .values-row span:nth-last-child(-n + 2) {
@@ -1572,4 +1563,60 @@ h2 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Increase compact and body copy while preserving headings and decorative type. */
+.navigation,
+.nav-dropdown-menu a {
+  font-size: 16px;
+}
+
+.eyebrow,
+.scroll-cue,
+.treatment-highlight-caption,
+.quote-caption,
+.contact-art-caption,
+.footer-note,
+.footer-top,
+.footer-credit,
+.price-disclaimer {
+  font-size: 12px;
+}
+
+.hero-description,
+.text-link,
+.hero-note,
+.section-heading-note,
+.service-info p,
+.about-copy > p:not(.eyebrow),
+.intro-aside p,
+.contact-copy > p:not(.eyebrow),
+.location-copy address,
+.treatment-summary,
+.treatment-detail p,
+.treatment-detail li,
+.treatment-disclaimer p {
+  font-size: 16px;
+}
+
+.values-row,
+.price-category-note,
+.treatment-breadcrumb,
+.image-caption,
+.about-image-label {
+  font-size: 14px;
+}
+
+.service-number,
+.contact-button {
+  font-size: 12px;
+}
+
+.treatments-note {
+  font-size: 17px;
+}
+
+.price-row,
+.price-row dd {
+  font-size: 16px;
 }
