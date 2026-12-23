@@ -23,13 +23,13 @@ The workflow in `.github/workflows/deploy.yml` builds the site and publishes it 
 
 1. Push the project to the `main` branch on GitHub.
 2. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
-3. Check the **Actions** tab for the deployment. The site will be available at `https://mrbaconmajster.github.io/AgnesSkinTherapy/`.
+3. Check the **Actions** tab for the deployment. The build is configured for the custom domain at the site root; the repository's `github.io/AgnesSkinTherapy/` URL will not serve assets correctly with this base path.
 
 The Pages `404.html` fallback allows direct treatment links and browser refreshes to render the Vue app, but those requests still receive an HTTP 404 status. For a production site where search indexing of individual treatment pages is important, use a host with SPA rewrite rules, such as Cloudflare Pages or Netlify, and rewrite unknown paths to `/index.html`.
 
 ### Using the custom domain
 
-To serve the site at `www.agnesskintherapy.ie`, configure the custom domain in **Settings → Pages** and update the domain's DNS records as instructed by GitHub. In `.github/workflows/deploy.yml`, change `VITE_BASE_PATH` from `/AgnesSkinTherapy/` to `/` so built asset and router paths use the domain root. Keep the canonical URLs and sitemap on the custom domain. Do not change DNS until the Pages deployment is ready.
+To serve the site at `www.agnesskintherapy.ie`, configure the custom domain in **Settings → Pages** and update the domain's DNS records as instructed by GitHub. The workflow's `VITE_BASE_PATH` is `/` so built asset and router paths use the domain root. Keep the canonical URLs and sitemap on the custom domain. Do not change DNS until the Pages deployment is ready.
 
 ## Search engine setup
 
