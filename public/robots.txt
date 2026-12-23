@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.agnesskintherapy.com/sitemap.xml
+Sitemap: https://www.agnesskintherapy.ie/sitemap.xml

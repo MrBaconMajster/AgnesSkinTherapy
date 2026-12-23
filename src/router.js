@@ -53,7 +53,7 @@ router.afterEach((to) => {
   const description =
     to.meta.description ??
     'Aesthetic skin treatments in Limerick at Agnes Skin Therapy.'
-  const canonicalUrl = new URL(to.path, 'https://www.agnesskintherapy.com').href
+  const canonicalUrl = new URL(to.path, 'https://www.agnesskintherapy.ie').href
 
   document.title = title
   updateMeta('name', 'description', description)

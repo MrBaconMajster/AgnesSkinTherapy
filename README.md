@@ -29,13 +29,13 @@ The Pages `404.html` fallback allows direct treatment links and browser refreshe
 
 ### Using the custom domain
 
-To serve the site at `www.agnesskintherapy.com`, configure the domain in **Settings → Pages** and update the domain's DNS records as instructed by GitHub. In `.github/workflows/deploy.yml`, change `VITE_BASE_PATH` from `/AgnesSkinTherapy/` to `/` so built asset and router paths use the domain root. Keep the existing canonical URLs and sitemap on the custom domain. Do not change DNS until the Pages deployment is ready.
+To serve the site at `www.agnesskintherapy.ie`, configure the custom domain in **Settings → Pages** and update the domain's DNS records as instructed by GitHub. In `.github/workflows/deploy.yml`, change `VITE_BASE_PATH` from `/AgnesSkinTherapy/` to `/` so built asset and router paths use the domain root. Keep the canonical URLs and sitemap on the custom domain. Do not change DNS until the Pages deployment is ready.
 
 ## Search engine setup
 
 - Page titles, descriptions, canonical URLs, and social preview metadata are updated in `src/router.js`; treatment metadata is in `src/data/treatments.js`.
 - The local business structured data is in `index.html`.
-- `public/sitemap.xml` lists the homepage and treatment pages, and `public/robots.txt` points crawlers to the sitemap. Submit `https://www.agnesskintherapy.com/sitemap.xml` in Google Search Console.
+- `public/sitemap.xml` lists the homepage and treatment pages, and `public/robots.txt` points crawlers to the sitemap. Submit `https://www.agnesskintherapy.ie/sitemap.xml` in Google Search Console.
 
 ## Make it yours
 
